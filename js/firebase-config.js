@@ -18,14 +18,15 @@ import {
   limit
 } from 'firebase/firestore';
 
-// Production Firebase configuration for Yamini & Ankush
+// Shared Production Firestore configuration (syncs approved wishes across both Ankush & Yamini sites)
 const firebaseConfig = {
-  apiKey: "AIzaSyBQmzPSJNxFyabqGyUlgwJPQEbn43cpqhk",
-  authDomain: "yamini-weds-ankush.firebaseapp.com",
-  projectId: "yamini-weds-ankush",
-  storageBucket: "yamini-weds-ankush.firebasestorage.app",
-  messagingSenderId: "1083917016579",
-  appId: "1:1083917016579:web:82e7af3108166b6a7d7836"
+  apiKey: "AIzaSyCrMUSxzwf1zqbBVtZc4Elzh6IM-gjC18I",
+  authDomain: "ankush-weds-yamini.firebaseapp.com",
+  projectId: "ankush-weds-yamini",
+  storageBucket: "ankush-weds-yamini.firebasestorage.app",
+  messagingSenderId: "427375918403",
+  appId: "1:427375918403:web:5889cc23220628f25ac3f6",
+  measurementId: "G-R3V0PGGWXK"
 };
 
 export const isFirebaseConfigured = Boolean(
