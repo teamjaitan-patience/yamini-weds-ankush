@@ -1,8 +1,8 @@
 /**
  * Wedding Background Music Controller
- * Song: "Baag Sunehra (Bridal Version)"
+ * Song: "Sunehra"
  */
-import audioUrl from '../assets/baag-sunehra-bridal.mp3';
+import audioUrl from '../assets/sunehra.mp3';
 
 class WeddingSongAudio {
   constructor(audioSrc) {
@@ -37,8 +37,8 @@ class WeddingSongAudio {
 
     // Fallback if primary relative path fails
     this.audio.addEventListener('error', () => {
-      if (!this.audio.src.includes('assets/baag-sunehra-bridal.mp3')) {
-        this.audio.src = 'assets/baag-sunehra-bridal.mp3';
+      if (!this.audio.src.includes('assets/sunehra.mp3')) {
+        this.audio.src = 'assets/sunehra.mp3';
         this.audio.load();
         if (this.isPlaying && !this.userExplicitlyPaused) {
           this.audio.play().catch(() => {});
@@ -160,4 +160,4 @@ class WeddingSongAudio {
   }
 }
 
-window.weddingAudio = new WeddingSongAudio(audioUrl || 'assets/baag-sunehra-bridal.mp3');
+window.weddingAudio = new WeddingSongAudio(audioUrl || 'assets/sunehra.mp3');
