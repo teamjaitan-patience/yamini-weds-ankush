@@ -53,6 +53,17 @@ document.addEventListener('DOMContentLoaded', () => {
 function initFilmLoader() {
   const loader = document.getElementById('film-loader');
   if (!loader) return;
+
+  // Skip loader gate directly when opening Admin Review link (?review=true)
+  if (window.location.search.includes('review=') || window.location.search.includes('admin=')) {
+    document.documentElement.classList.remove('is-locked');
+    document.body.classList.remove('is-locked');
+    loader.style.display = 'none';
+    const musicBtn = document.getElementById('music-toggle-btn');
+    if (musicBtn) musicBtn.classList.add('is-visible');
+    return;
+  }
+
   const fill = document.getElementById('loader-fill');
   const pct = document.getElementById('loader-pct');
   const enterBtn = document.getElementById('loader-enter-btn');
@@ -565,60 +576,66 @@ function initCalendarDownload() {
     shw: {
       filename: 'Yamini_Ankush_Celebrations_27_28Jan2027.ics',
       gcalTitle: 'Yamini & Ankush — Sagan, Haldi & Wedding',
-      gcalDates: '20270127T063000Z/20270128T183000Z',
-      gcalDetails: 'Sagan (27 Jan) · Haldi & The Wedding (28 Jan)\n' + baseDesc,
+      gcalDates: '20270127T133000Z/20270128T213000Z',
+      gcalDetails:
+        'Sagan: 27 Jan · 7:00 PM | Haldi: 28 Jan · 11:00 AM | Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        baseDesc,
       icsEvents: [
         {
           uid: 'yamini-ankush-sagan-2027@celebration',
-          start: '20270127T063000Z',
-          end: '20270127T143000Z',
-          summary: 'Yamini & Ankush — Sagan Ceremony'
+          start: '20270127T133000Z',
+          end: '20270127T180000Z',
+          summary: 'Yamini & Ankush — Sagan Ceremony (7:00 PM)'
         },
         {
           uid: 'yamini-ankush-haldi-2027@celebration',
-          start: '20270128T043000Z',
-          end: '20270128T083000Z',
-          summary: 'Yamini & Ankush — Haldi Ceremony'
+          start: '20270128T053000Z',
+          end: '20270128T093000Z',
+          summary: 'Yamini & Ankush — Haldi Ceremony (11:00 AM)'
         },
         {
           uid: 'yamini-ankush-wedding-2027@celebration',
-          start: '20270128T113000Z',
-          end: '20270128T183000Z',
-          summary: 'Yamini & Ankush — The Wedding'
+          start: '20270128T123000Z',
+          end: '20270128T213000Z',
+          summary: 'Yamini & Ankush — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     },
     sw: {
       filename: 'Yamini_Ankush_Sagan_Wedding_27_28Jan2027.ics',
       gcalTitle: 'Yamini & Ankush — Sagan & Wedding',
-      gcalDates: '20270127T063000Z/20270128T183000Z',
-      gcalDetails: 'Sagan (27 Jan) · The Wedding (28 Jan)\n' + baseDesc,
+      gcalDates: '20270127T133000Z/20270128T213000Z',
+      gcalDetails:
+        'Sagan: 27 Jan · 7:00 PM | Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        baseDesc,
       icsEvents: [
         {
           uid: 'yamini-ankush-sagan-2027@celebration',
-          start: '20270127T063000Z',
-          end: '20270127T143000Z',
-          summary: 'Yamini & Ankush — Sagan Ceremony'
+          start: '20270127T133000Z',
+          end: '20270127T180000Z',
+          summary: 'Yamini & Ankush — Sagan Ceremony (7:00 PM)'
         },
         {
           uid: 'yamini-ankush-wedding-2027@celebration',
-          start: '20270128T113000Z',
-          end: '20270128T183000Z',
-          summary: 'Yamini & Ankush — The Wedding'
+          start: '20270128T123000Z',
+          end: '20270128T213000Z',
+          summary: 'Yamini & Ankush — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     },
     w: {
       filename: 'Yamini_Ankush_Wedding_28Jan2027.ics',
       gcalTitle: 'Yamini & Ankush — The Wedding',
-      gcalDates: '20270128T113000Z/20270128T183000Z',
-      gcalDetails: 'The Wedding (28 Jan)\n' + baseDesc,
+      gcalDates: '20270128T123000Z/20270128T213000Z',
+      gcalDetails:
+        'Wedding (28 Jan): Sehrabandi 6:00 PM · Reception of Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein\n' +
+        baseDesc,
       icsEvents: [
         {
           uid: 'yamini-ankush-wedding-2027@celebration',
-          start: '20270128T113000Z',
-          end: '20270128T183000Z',
-          summary: 'Yamini & Ankush — The Wedding'
+          start: '20270128T123000Z',
+          end: '20270128T213000Z',
+          summary: 'Yamini & Ankush — The Wedding (Sehrabandi 6:00 PM · Baraat 8:00 PM · Pheras Taaron Ki Chhaon Mein)'
         }
       ]
     }
@@ -723,6 +740,13 @@ function initWishesWall() {
   // Moderation Dialog elements
   const reviewDialog = document.getElementById('review-dialog');
   const reviewCloseBtn = document.getElementById('review-close-btn');
+  const reviewAuthBox = document.getElementById('review-auth-box');
+  const reviewAuthForm = document.getElementById('review-auth-form');
+  const reviewPasscodeInput = document.getElementById('review-passcode-input');
+  const reviewAuthError = document.getElementById('review-auth-error');
+  const reviewPanelBody = document.getElementById('review-panel-body');
+  const reviewActionBanner = document.getElementById('review-action-banner');
+  const openReviewBtn = document.getElementById('open-review-btn');
   const tabPendingBtn = document.getElementById('tab-pending-btn');
   const tabApprovedBtn = document.getElementById('tab-approved-btn');
   const reviewPendingList = document.getElementById('review-pending-list');
@@ -849,31 +873,93 @@ function initWishesWall() {
   );
 
   /* ---------------- Admin Review Moderation Modal ---------------- */
-  function checkAdminAuth(callback) {
-    if (localStorage.getItem('ay_admin_authenticated') === 'true') {
-      callback();
-      return;
+  const reviewUrlParams = new URLSearchParams(window.location.search);
+  const urlAction = reviewUrlParams.get('action');
+  const urlWishId = reviewUrlParams.get('id');
+  let urlActionProcessed = false;
+
+  async function runPendingUrlAction() {
+    if (urlActionProcessed || !urlAction || !urlWishId) return;
+    if (localStorage.getItem('ay_admin_authenticated') !== 'true') return;
+    urlActionProcessed = true;
+
+    try {
+      if (urlAction === 'approve') {
+        await approveWish(urlWishId);
+        if (reviewActionBanner) {
+          reviewActionBanner.className = 'review-action-banner is-success';
+          reviewActionBanner.textContent = '✅ Wish approved and published live on both websites!';
+          reviewActionBanner.style.display = 'block';
+        }
+        if (tabApprovedBtn) tabApprovedBtn.click();
+      } else if (urlAction === 'decline') {
+        await deleteWish(urlWishId);
+        if (reviewActionBanner) {
+          reviewActionBanner.className = 'review-action-banner is-declined';
+          reviewActionBanner.textContent = '❌ Wish declined and removed.';
+          reviewActionBanner.style.display = 'block';
+        }
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', `${window.location.pathname}?review=true`);
+      }
+    } catch (err) {
+      console.error('Could not process review action link:', err);
+      if (reviewActionBanner) {
+        reviewActionBanner.className = 'review-action-banner is-error';
+        reviewActionBanner.textContent = '⚠️ Could not complete action automatically. Please use Approve / Decline below.';
+        reviewActionBanner.style.display = 'block';
+      }
     }
-    const pin = prompt('Enter Secret Passcode to Review Wishes:');
-    if (pin === '2027' || pin === 'admin') {
-      localStorage.setItem('ay_admin_authenticated', 'true');
+  }
+
+  function syncReviewAuthState() {
+    const isAuthed = localStorage.getItem('ay_admin_authenticated') === 'true';
+    if (isAuthed) {
       document.body.classList.add('admin-mode');
-      callback();
-    } else if (pin !== null) {
-      alert('Incorrect passcode.');
+      if (reviewAuthBox) reviewAuthBox.style.display = 'none';
+      if (reviewPanelBody) reviewPanelBody.style.display = 'flex';
+      runPendingUrlAction();
+    } else {
+      if (reviewAuthBox) reviewAuthBox.style.display = 'block';
+      if (reviewPanelBody) reviewPanelBody.style.display = 'none';
+      if (reviewAuthError) reviewAuthError.style.display = 'none';
     }
   }
 
   function openReviewModal() {
     if (!reviewDialog) return;
-    checkAdminAuth(() => {
+    syncReviewAuthState();
+    if (!reviewDialog.open) {
       reviewDialog.showModal();
+    }
+    if (localStorage.getItem('ay_admin_authenticated') !== 'true' && reviewPasscodeInput) {
+      setTimeout(() => reviewPasscodeInput.focus(), 60);
+    }
+  }
+
+  if (reviewAuthForm) {
+    reviewAuthForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pin = reviewPasscodeInput ? reviewPasscodeInput.value.trim() : '';
+      if (pin === '2027' || pin === 'admin') {
+        localStorage.setItem('ay_admin_authenticated', 'true');
+        if (reviewPasscodeInput) reviewPasscodeInput.value = '';
+        syncReviewAuthState();
+      } else if (reviewAuthError) {
+        reviewAuthError.textContent = 'Incorrect passcode. Please try again.';
+        reviewAuthError.style.display = 'block';
+      }
     });
   }
 
   // Auto-open if ?review=true or ?admin=1 is in URL
   if (window.location.search.includes('review=') || window.location.search.includes('admin=')) {
-    setTimeout(() => openReviewModal(), 500);
+    setTimeout(() => openReviewModal(), 200);
+  }
+
+  if (openReviewBtn) {
+    openReviewBtn.addEventListener('click', openReviewModal);
   }
 
   // Eyebrow 5-tap trigger
